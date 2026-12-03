@@ -1,0 +1,117 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include <cmath>
+#include "paletka.h"
+
+class Pilka {
+private:
+    float x;
+    float y;
+    float vx;
+    float vy;
+    float radius;
+    sf::CircleShape shape;
+
+
+public:
+    Pilka(float sx, float sy, float svx, float svy, float sr);
+
+    void move();
+    void bounceX();
+    void bounceY();
+
+    void collideWalls(float width, float height);
+    bool collidePaddle(const Paletka& p);
+
+    void draw(sf::RenderTarget& target);
+
+    float getX() const { return x; }
+    float getY() const { return y; }
+    float getVx() const { return vx; }
+    float getVy() const { return vy; }
+    float getRadius() const { return radius; }
+};
+
+inline Pilka::Pilka(float sx, float sy, float svx, float svy, float sr) {
+
+    x = sx;
+    y = sy;
+    vx = svx;
+    vy = svy;
+    radius = sr;
+
+    shape.setRadius(radius);
+    shape.setOrigin({radius, radius});
+    shape.setPosition({x, y});
+    shape.setFillColor(sf::Color::White);
+    
+}
+
+inline void Pilka::move() {
+    x = x + vx;
+    y = y + vy;
+
+    shape.setPosition({x, y});
+}
+
+inline void Pilka::bounceX() {
+    vx = -vx;
+}
+
+inline void Pilka::bounceY() {
+    vy = -vy;
+}
+
+
+inline void Pilka::collideWalls(float width, float height) {
+
+    if (x - radius <= 0) {
+        bounceX();
+        x = radius;
+    }
+
+    if (x + radius >= width) {
+        bounceX();
+        x = width - radius;
+    }
+
+    if (y - radius <= 0) {
+        bounceY();
+        y = radius;
+    }
+
+    shape.setPosition({x, y});
+}
+
+
+inline void Pilka::draw(sf::RenderTarget& target) {
+    target.draw(shape);
+}
+
+
+inline bool Pilka::collidePaddle(const Paletka& p) {
+
+    float palX = p.getX();
+    float palY = p.getY();
+    float palW = p.getSzerokosc();
+    float palH = p.getWysokosc();
+
+    float top = palY - palH / 2;
+
+    if (vy > 0 &&
+        x >= palX - palW / 2 &&
+        x <= palX + palW / 2 &&
+        y + radius >= top &&
+        y - radius < top) {
+
+        vy = -std::abs(vy);
+        y = top - radius;
+
+        shape.setPosition({x, y});
+
+        return true;
+    }
+
+    return false;
+}
+
