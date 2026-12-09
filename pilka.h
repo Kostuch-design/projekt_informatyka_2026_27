@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include "paletka.h"
+#include "stone.h"
 
 class Pilka {
 private:
@@ -23,6 +24,7 @@ public:
 
     void collideWalls(float width, float height);
     bool collidePaddle(const Paletka& p);
+    bool collideStone(const stone& blok);
 
     void draw(sf::RenderTarget& target);
 
@@ -115,5 +117,47 @@ inline bool Pilka::collidePaddle(const Paletka& p) {
 
     return false;
 }
+
+inline bool Pilka::collideStone(const stone& blok)
+{
+    if (blok.isDestroyed()) {
+        return false;
+    }
+
+    float blokX = blok.getPosition().x;
+    float blokY = blok.getPosition().y;
+    float blokW = blok.getSize().x;
+    float blokH = blok.getSize().y;
+
+    if (x + radius > blokX &&
+        x - radius < blokX + blokW &&
+        y + radius > blokY &&
+        y - radius < blokY + blokH) {
+
+        if (x < blokX) {
+            bounceX();
+            x = blokX - radius;
+        }
+        else if (x > blokX + blokW) {
+            bounceX();
+            x = blokX + blokW + radius;
+        }
+        else if (y < blokY + blokH / 2) {
+            bounceY();
+            y = blokY - radius;
+        }
+        else {
+            bounceY();
+            y = blokY + blokH + radius;
+        }
+
+        shape.setPosition({x, y});
+
+        return true;
+    }
+
+    return false;
+}
+
 
 #endif

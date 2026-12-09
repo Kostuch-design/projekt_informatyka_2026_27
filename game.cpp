@@ -4,7 +4,7 @@
 Game::Game():
     m_window(sf::VideoMode({640u, 480u}), "Arkanoid"),
     m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
-    m_pilka(320.f, 200.f, 4.f, 3.f, 8.f)
+    m_pilka(320.f, 300.f, 4.f, 3.f, 8.f)
 {
     m_window.setFramerateLimit(60);
     const int ILOSC_KOLUMN = 6;
@@ -99,6 +99,25 @@ void Game::update(sf::Time dt)
         
     if (m_pilka.collidePaddle(m_paletka)) {
         std::cout << "HIT PADDLE\n";
+    }
+
+    for (int i = 0; i < m_bloki.size(); i++) {
+
+    if (m_pilka.collideStone(m_bloki[i])) {
+        m_bloki[i].trafienie();
+
+        std::cout << "HIT STONE\n";
+
+        break;
+        }
+    }
+    
+    for (int i = 0; i < m_bloki.size(); i++) {
+
+    if (m_bloki[i].isDestroyed()) {
+        m_bloki.erase(m_bloki.begin() + i);
+        i--;
+        }
     }
 
         

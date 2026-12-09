@@ -58,4 +58,18 @@ inline void stone::aktualizujKolor() {
     }
 }
 
+inline void stone::trafienie()
+{
+    if (m_jestZniszczony == true) {
+        return;
+    }
+
+    m_punktyZycia--;
+
+    aktualizujKolor();
+
+    if (m_punktyZycia <= 0) {
+        m_jestZniszczony = true;
+    }
+}
 #endif
