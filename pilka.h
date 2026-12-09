@@ -1,4 +1,5 @@
-#pragma once
+#ifndef PILKA_H
+#define PILKA_H
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include "paletka.h"
@@ -115,3 +116,4 @@ inline bool Pilka::collidePaddle(const Paletka& p) {
     return false;
 }
 
+#endif

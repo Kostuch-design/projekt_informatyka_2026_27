@@ -1,4 +1,5 @@
-#pragma once
+#ifndef STONE_H
+#define STONE_H
 #include <SFML/Graphics.hpp>
 #include <array>
 
@@ -56,3 +57,5 @@ inline void stone::aktualizujKolor() {
         this->setFillColor(m_colorLUT[m_punktyZycia]);
     }
 }
+
+#endif

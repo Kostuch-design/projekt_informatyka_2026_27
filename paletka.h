@@ -1,4 +1,5 @@
-#pragma once
+#ifndef Paletka_h
+#define Paletka_h
 #include <SFML/Graphics.hpp>
 
 class Paletka {
@@ -67,3 +68,4 @@ inline void Paletka::clampToBounds(float width) {
 inline void Paletka::draw(sf::RenderTarget& target) {
     target.draw(shape);
 }
+#endif
