@@ -5,6 +5,8 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "stone.h"
+#include "gamestate.h"
+
 
 class Game
 {
@@ -19,6 +21,8 @@ private:
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<stone> m_bloki;
+    
+    GameState m_zapisanyStan;
 
     int m_licznikKlatek = 0;
 

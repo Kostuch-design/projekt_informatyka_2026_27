@@ -72,6 +72,25 @@ void Game::processEvents()
         if (event->is<sf::Event::Closed>()) {
             m_window.close();
         }
+
+        if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+
+            if (key->code == sf::Keyboard::Key::P) {
+
+                m_zapisanyStan.capture(m_paletka, m_pilka, m_bloki);
+
+                std::cout << "Stan gry zapisany w pamieci!" << std::endl;
+            }
+
+            if (key->code == sf::Keyboard::Key::F5) {
+                GameState stan;
+                stan.capture(m_paletka, m_pilka, m_bloki);
+
+                if (stan.saveToFile("zapis.txt")) {
+                    std::cout << "Gra zapisana!" << std::endl;
+                }
+            }
+        }
     }
 }
 

@@ -19,11 +19,15 @@ class stone : public sf::RectangleShape {
             return m_jestZniszczony;
         }
 
+        int getHP() const {
+            return m_punktyZycia;
+        }
+
         void draw(sf::RenderTarget &target) const {
             if (m_jestZniszczony == false) {
                 target.draw(*this);
             }
-    }
+        }
 };
 
 
