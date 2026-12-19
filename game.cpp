@@ -2,11 +2,9 @@
 #include <iostream>
 
 Game::Game():
-    m_window(sf::VideoMode({640u, 480u}), "Arkanoid"),
     m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
     m_pilka(320.f, 300.f, 4.f, 3.f, 8.f)
 {
-    m_window.setFramerateLimit(60);
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
 
@@ -40,59 +38,6 @@ Game::Game():
 }
 
 
-void Game::run()
-{
-    m_deltaClock.restart();
-
-    while (m_window.isOpen()) {
-
-        sf::Time dt = m_deltaClock.restart();
-
-        processEvents();
-
-        if (!m_window.isOpen()) {
-            break;
-        }
-
-        update(dt);
-
-        if (!m_window.isOpen()) {
-            break;
-        }
-
-        render();
-    }
-}
-
-
-void Game::processEvents()
-{
-    while (const auto event = m_window.pollEvent()) {
-
-        if (event->is<sf::Event::Closed>()) {
-            m_window.close();
-        }
-
-        if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
-
-            if (key->code == sf::Keyboard::Key::P) {
-
-                m_zapisanyStan.capture(m_paletka, m_pilka, m_bloki);
-
-                std::cout << "Stan gry zapisany w pamieci!" << std::endl;
-            }
-
-            if (key->code == sf::Keyboard::Key::F5) {
-                GameState stan;
-                stan.capture(m_paletka, m_pilka, m_bloki);
-
-                if (stan.saveToFile("zapis.txt")) {
-                    std::cout << "Gra zapisana!" << std::endl;
-                }
-            }
-        }
-    }
-}
 
 void Game::update(sf::Time dt)
 {
@@ -154,22 +99,17 @@ void Game::update(sf::Time dt)
         
     if (m_pilka.getY() - m_pilka.getRadius() > HEIGHT) {
         std::cout << "MISS! KONIEC GRY\n";
-        m_window.close();
     }
 
 }
 
-void Game::render()
+void Game::render(sf::RenderTarget& target)
 {
-    m_window.clear(sf::Color(20, 20, 30));
-
     for (int i = 0; i < m_bloki.size(); i++) {
-        m_bloki[i].draw(m_window);
+        m_bloki[i].draw(target);
     }
 
-    m_paletka.draw(m_window);
-    m_pilka.draw(m_window);
-
-    m_window.display();
+    m_paletka.draw(target);
+    m_pilka.draw(target);
 }
 

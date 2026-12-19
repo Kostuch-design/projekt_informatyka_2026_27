@@ -1,10 +1,96 @@
 #include "game.h"
+#include "menu.h"
+#include <iostream>
+
+enum class GameMode { Menu, Playing, Scores, Exiting };
 
 int main()
 {
+    sf::RenderWindow window(sf::VideoMode({640u, 480u}), "Arkanoid");
+    window.setFramerateLimit(60);
+
+    Menu menu(window.getSize().x, window.getSize().y);
     Game game;
-    game.run();
+
+    GameMode currentState = GameMode::Menu;
+
+    sf::Clock deltaClock;
+
+    while (window.isOpen()) {
+
+        sf::Time dt = deltaClock.restart();
+
+        while (const auto event = window.pollEvent()) {
+
+            if (event->is<sf::Event::Closed>()) {
+                window.close();
+            }
+
+            if (const auto* keyPressed =
+                    event->getIf<sf::Event::KeyPressed>()) {
+
+                if (currentState == GameMode::Menu) {
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Up) {
+                        menu.moveUp();
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Down) {
+                        menu.moveDown();
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
+                        menu.getSelectedItem() == 0) {
+                        game = Game();
+                        currentState = GameMode::Playing;
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
+                        menu.getSelectedItem() == 1) {
+                        std::cout << "Wyniki" << std::endl;
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
+                        menu.getSelectedItem() == 2) {
+                        currentState = GameMode::Exiting;
+                    }
+                }
+                else if (currentState == GameMode::Playing) {
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                        currentState = GameMode::Menu;
+                    }
+                }
+            }
+        }
+
+        if (currentState == GameMode::Exiting) {
+            window.close();
+        }
+
+        if (!window.isOpen()) {
+            break;
+        }
+
+        if (currentState == GameMode::Playing) {
+            game.update(dt);
+
+            if (game.isGameOver()) {
+                currentState = GameMode::Menu;
+            }
+        }
+
+        window.clear(sf::Color(20, 20, 30));
+
+        if (currentState == GameMode::Menu) {
+            menu.draw(window);
+        }
+        else if (currentState == GameMode::Playing) {
+            game.render(window);
+        }
+
+        window.display();
+    }
 
     return 0;
 }
-
