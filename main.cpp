@@ -98,10 +98,14 @@ int main()
         if (currentState == GameMode::Playing) {
             game.update(dt);
 
-            if (game.isGameOver()) {
+            if (game.isGameWon()) {
+                std::cout << "WIN! WYGRANA!\n";
                 currentState = GameMode::Menu;
             }
+        else if (game.isGameOver()) {
+            currentState = GameMode::Menu;
         }
+}
 
         window.clear(sf::Color(20, 20, 30));
 

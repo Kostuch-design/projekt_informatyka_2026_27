@@ -41,6 +41,10 @@ public:
     bool isGameOver() const {
         return m_pilka.getY() - m_pilka.getRadius() > HEIGHT;
     }
+    
+    bool isGameWon() const {
+        return m_bloki.empty();
+    }
 
     void captureState();
     bool saveGame(const std::string& filename);
