@@ -47,11 +47,22 @@ int main()
 
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
                         menu.getSelectedItem() == 1) {
-                        std::cout << "Wyniki" << std::endl;
+
+                        if (game.loadGame("zapis.txt")) {
+                            currentState = GameMode::Playing;
+                        }
+                        else {
+                            std::cout << "Blad wczytywania gry!" << std::endl;
+                        }
                     }
 
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
                         menu.getSelectedItem() == 2) {
+                        std::cout << "Wyniki" << std::endl;
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
+                        menu.getSelectedItem() == 3) {
                         currentState = GameMode::Exiting;
                     }
                 }
@@ -59,6 +70,18 @@ int main()
 
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                         currentState = GameMode::Menu;
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::P) {
+                        game.captureState();
+
+                        std::cout << "Stan gry zapisany w pamieci!" << std::endl;
+                    }
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::F5) {
+                        if (game.saveGame("zapis.txt")) {
+                            std::cout << "Gra zapisana!" << std::endl;
+                        }
                     }
                 }
             }

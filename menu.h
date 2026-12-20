@@ -20,6 +20,7 @@ public:
 
         std::vector<sf::String> napisy = {
             "Nowa gra",
+            "Wczytaj gre",
             "Wyniki",
             L"Wyjscie"
         };

@@ -5,13 +5,7 @@ Game::Game():
     m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
     m_pilka(320.f, 300.f, 4.f, 3.f, 8.f)
 {
-    const int ILOSC_KOLUMN = 6;
-    const int ILOSC_WIERSZY = 7;
-
-    const float ROZMIAR_BLOKU_Y = 25.f;
-
-    const float ROZMIAR_BLOKU_X =(WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
-
+    
     for (int y = 0; y < ILOSC_WIERSZY; y++){
         for (int x = 0; x < ILOSC_KOLUMN; x++){
             float posX = x * (ROZMIAR_BLOKU_X + 2.f);
@@ -113,3 +107,32 @@ void Game::render(sf::RenderTarget& target)
     m_pilka.draw(target);
 }
 
+void Game::captureState()
+{
+    m_zapisanyStan.capture(m_paletka, m_pilka, m_bloki);
+}
+
+bool Game::saveGame(const std::string& filename)
+{
+    GameState stan;
+    stan.capture(m_paletka, m_pilka, m_bloki);
+
+    return stan.saveToFile(filename);
+}
+
+bool Game::loadGame(const std::string& filename)
+{
+    GameState stan;
+
+    if (!stan.loadFromFile(filename))
+        return false;
+
+    stan.apply(
+        m_paletka,
+        m_pilka,
+        m_bloki,
+        sf::Vector2f(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y)
+    );
+
+    return true;
+}

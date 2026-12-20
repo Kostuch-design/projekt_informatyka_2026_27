@@ -33,6 +33,16 @@ public:
     float getVx() const { return vx; }
     float getVy() const { return vy; }
     float getRadius() const { return radius; }
+    void reset(const sf::Vector2f& position, const sf::Vector2f& velocity) {
+        x = position.x;
+        y = position.y;
+
+        vx = velocity.x;
+        vy = velocity.y;
+
+        shape.setPosition({x, y});
+    }
+
 };
 
 inline Pilka::Pilka(float sx, float sy, float svx, float svy, float sr) {

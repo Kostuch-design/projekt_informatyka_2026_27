@@ -1,5 +1,6 @@
 #ifndef Paletka_h
 #define Paletka_h
+
 #include <SFML/Graphics.hpp>
 
 class Paletka {
@@ -26,10 +27,18 @@ public:
     float getY() const { return y; }
     float getSzerokosc() const { return szerokosc; }
     float getWysokosc() const { return wysokosc; }
+
+    void setPosition(const sf::Vector2f& position) {
+        x = position.x;
+        y = position.y;
+
+        shape.setPosition({x, y});
+    }
 };
 
+inline Paletka::Paletka(float sx, float sy,
+                       float szer, float wys, float pred) {
 
-inline Paletka::Paletka(float sx, float sy, float szer, float wys, float pred) {
     x = sx;
     y = sy;
     szerokosc = szer;
@@ -68,4 +77,5 @@ inline void Paletka::clampToBounds(float width) {
 inline void Paletka::draw(sf::RenderTarget& target) {
     target.draw(shape);
 }
+
 #endif
