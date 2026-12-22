@@ -23,6 +23,8 @@ private:
     inline static const float ROZMIAR_BLOKU_X =
         (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
 
+    inline static const int PUNKTY_ZA_BLOK = 10;
+
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<stone> m_bloki;
@@ -41,9 +43,13 @@ public:
     bool isGameOver() const {
         return m_pilka.getY() - m_pilka.getRadius() > HEIGHT;
     }
-    
+
     bool isGameWon() const {
         return m_bloki.empty();
+    }
+
+    int getWynik() const {
+        return (ILOSC_KOLUMN * ILOSC_WIERSZY - static_cast<int>(m_bloki.size())) * PUNKTY_ZA_BLOK;
     }
 
     void captureState();

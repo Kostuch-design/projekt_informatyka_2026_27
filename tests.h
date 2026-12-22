@@ -6,6 +6,7 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "gamestate.h"
+#include "wyniki.h"
 
 class Tests {
 public:
@@ -16,6 +17,8 @@ public:
     bool testPilka();
     bool testBounce();
     bool testGameState();
+    bool testWyniki();
+    bool testWynikiFile();
 };
 
 inline bool Tests::testStone()
@@ -192,6 +195,71 @@ inline bool Tests::testGameState()
     }
     else {
         std::cout << "TEST FAILED - odtworzenie stanu gry" << std::endl;
+        return false;
+    }
+}
+
+inline bool Tests::testWyniki()
+{
+    Wyniki wyniki;
+
+    wyniki.dodajWynik(100);
+    wyniki.dodajWynik(300);
+    wyniki.dodajWynik(200);
+    wyniki.dodajWynik(50);
+    wyniki.dodajWynik(420);
+    wyniki.dodajWynik(250);
+
+    if (wyniki.getIloscWynikow() == 5 &&
+        wyniki.getWynik(0) == 420 &&
+        wyniki.getWynik(1) == 300 &&
+        wyniki.getWynik(2) == 250 &&
+        wyniki.getWynik(3) == 200 &&
+        wyniki.getWynik(4) == 100) {
+
+        std::cout << "TEST OK - ranking wynikow" << std::endl;
+        return true;
+    }
+    else {
+        std::cout << "TEST FAILED - ranking wynikow" << std::endl;
+        return false;
+    }
+}
+
+inline bool Tests::testWynikiFile()
+{
+    Wyniki wyniki;
+
+    wyniki.dodajWynik(100);
+    wyniki.dodajWynik(300);
+    wyniki.dodajWynik(200);
+    wyniki.dodajWynik(420);
+    wyniki.dodajWynik(250);
+
+    if (!wyniki.saveToFile("test_wyniki.txt")) {
+        std::cout << "TEST FAILED - zapis wynikow" << std::endl;
+        return false;
+    }
+
+    Wyniki odczytaneWyniki;
+
+    if (!odczytaneWyniki.loadFromFile("test_wyniki.txt")) {
+        std::cout << "TEST FAILED - odczyt wynikow" << std::endl;
+        return false;
+    }
+
+    if (odczytaneWyniki.getIloscWynikow() == 5 &&
+        odczytaneWyniki.getWynik(0) == 420 &&
+        odczytaneWyniki.getWynik(1) == 300 &&
+        odczytaneWyniki.getWynik(2) == 250 &&
+        odczytaneWyniki.getWynik(3) == 200 &&
+        odczytaneWyniki.getWynik(4) == 100) {
+
+        std::cout << "TEST OK - zapis i odczyt wynikow" << std::endl;
+        return true;
+    }
+    else {
+        std::cout << "TEST FAILED - odtworzenie wynikow" << std::endl;
         return false;
     }
 }

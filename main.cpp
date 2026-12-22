@@ -1,5 +1,6 @@
 #include "game.h"
 #include "menu.h"
+#include "wyniki.h"
 #include <iostream>
 
 enum class GameMode { Menu, Playing, Scores, Exiting };
@@ -11,6 +12,9 @@ int main()
 
     Menu menu(window.getSize().x, window.getSize().y);
     Game game;
+
+    Wyniki wyniki;
+    wyniki.loadFromFile("wyniki.txt");
 
     GameMode currentState = GameMode::Menu;
 
@@ -58,7 +62,7 @@ int main()
 
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
                         menu.getSelectedItem() == 2) {
-                        std::cout << "Wyniki" << std::endl;
+                        currentState = GameMode::Scores;
                     }
 
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter &&
@@ -84,6 +88,12 @@ int main()
                         }
                     }
                 }
+                else if (currentState == GameMode::Scores) {
+
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+                        currentState = GameMode::Menu;
+                    }
+                }
             }
         }
 
@@ -99,13 +109,28 @@ int main()
             game.update(dt);
 
             if (game.isGameWon()) {
+
                 std::cout << "WIN! WYGRANA!\n";
+                std::cout << "Wynik: " << game.getWynik()
+                          << " pkt" << std::endl;
+
+                wyniki.dodajWynik(game.getWynik());
+                wyniki.saveToFile("wyniki.txt");
+
                 currentState = GameMode::Menu;
             }
-        else if (game.isGameOver()) {
-            currentState = GameMode::Menu;
+            else if (game.isGameOver()) {
+
+                std::cout << "MISS! KONIEC GRY\n";
+                std::cout << "Wynik: " << game.getWynik()
+                          << " pkt" << std::endl;
+
+                wyniki.dodajWynik(game.getWynik());
+                wyniki.saveToFile("wyniki.txt");
+
+                currentState = GameMode::Menu;
+            }
         }
-}
 
         window.clear(sf::Color(20, 20, 30));
 
@@ -114,6 +139,9 @@ int main()
         }
         else if (currentState == GameMode::Playing) {
             game.render(window);
+        }
+        else if (currentState == GameMode::Scores) {
+            wyniki.draw(window, menu.getFont());
         }
 
         window.display();

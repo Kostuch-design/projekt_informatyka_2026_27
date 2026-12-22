@@ -25,6 +25,8 @@ int main()
         std::cout << "5. Test ruchu pilki" << std::endl;
         std::cout << "6. Test odbicia pilki" << std::endl;
         std::cout << "7. Test zapisu i odczytu gry" << std::endl;
+        std::cout << "8. Test rankingu wynikow" << std::endl;
+        std::cout << "9. Test zapisu i odczytu wynikow" << std::endl;
 
         std::cout << "Wybierz test: ";
         std::cin >> wybor;
@@ -43,9 +45,11 @@ int main()
         bool wynik5 = tests.testPilka();
         bool wynik6 = tests.testBounce();
         bool wynik7 = tests.testGameState();
+        bool wynik8 = tests.testWyniki();
+        bool wynik9 = tests.testWynikiFile();
 
         wynik = wynik1 && wynik2 && wynik3 && wynik4 &&
-                wynik5 && wynik6 && wynik7;
+                wynik5 && wynik6 && wynik7 && wynik8 && wynik9;
     }
     else if (wybor == 1) {
         wynik = tests.testStone();
@@ -67,6 +71,12 @@ int main()
     }
     else if (wybor == 7) {
         wynik = tests.testGameState();
+    }
+    else if (wybor == 8) {
+        wynik = tests.testWyniki();
+    }
+    else if (wybor == 9) {
+    wynik = tests.testWynikiFile();
     }
     else {
         std::cout << "Nieprawidlowy wybor" << std::endl;

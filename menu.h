@@ -82,6 +82,10 @@ public:
     {
         return selectedItem;
     }
+
+    const sf::Font& getFont() const {
+        return font;
+    }
 };
 
 #endif

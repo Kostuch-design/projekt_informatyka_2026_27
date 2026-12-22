@@ -91,10 +91,7 @@ void Game::update(sf::Time dt)
     }
 
         
-    if (m_pilka.getY() - m_pilka.getRadius() > HEIGHT) {
-        std::cout << "MISS! KONIEC GRY\n";
-    }
-
+   
 }
 
 void Game::render(sf::RenderTarget& target)
